@@ -1,7 +1,7 @@
 export const profile = {
   name: "Михаил Чугаев",
   roles: "Backend · Frontend · Lead",
-  headline: "Разрабатываю Telegram-ботов,",
+  headline: "Разрабатываю чат-боты,",
   headlineAccent: "интеграции и сайты на заказ",
   slogan:
     "От идеи и архитектуры до запуска. Один контакт — закрываю все вопросы по дороге.",

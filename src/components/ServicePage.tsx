@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   SERVICES_INDEX_PATH,
   getOtherServices,
+  getServiceById,
   servicePath,
   workProcess,
   type Service,
@@ -190,6 +191,34 @@ export function ServicePage({ service }: ServicePageProps) {
                 </Link>
               </li>
             ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {service.relatedServiceIds && service.relatedServiceIds.length > 0 ? (
+        <Section id="smezhnye" title="Смежные услуги">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {service.relatedServiceIds.map((id) => {
+              const item = getServiceById(id);
+
+              if (!item) {
+                return null;
+              }
+
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={servicePath(item.id)}
+                    className="flex h-full flex-col gap-2 rounded-2xl border border-border/60 bg-card/40 p-5 transition-colors hover:border-primary/40"
+                  >
+                    <span className="font-medium tracking-tight">{item.h1}</span>
+                    <span className="text-sm leading-relaxed text-muted-foreground">
+                      {item.cardPitch}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </Section>
       ) : null}

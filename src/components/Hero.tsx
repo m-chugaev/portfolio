@@ -73,7 +73,8 @@ export function Hero() {
               <span className="text-gradient">{profile.headlineAccent}</span>
             </h1>
             <p className="max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-              {profile.slogan} Беру бота, связку с CRM и оплатой или небольшой
+              {profile.slogan} Фрилансер-разработчик: разработка сайтов на
+              заказ, чат-боты и связка с CRM. Беру бота, оплату или небольшой
               сайт как одну задачу.
             </p>
             <ul className="flex max-w-xl flex-col gap-2 text-sm sm:text-[0.95rem]">
