@@ -90,7 +90,7 @@ Canonical, Open Graph и Twitter Card собираются из `site.url`. На
 - В `next.config.ts` включён `trailingSlash`, чтобы статический хост отдавал `/projects/` как папку с `index.html`. Канонические URL и JSON-LD используют тот же завершающий слэш, включая `https://web-dev.su/`
 - У страниц один язык, поэтому в `hreflang` только `ru` на тот же канонический URL
 - Шрифт IBM Plex Sans подключается через `next/font` с подмножествами `cyrillic` и `latin`. `font-display: optional` и без preload, чтобы первая отрисовка не ждала файл шрифта
-- JSON-LD: на всех страницах `Person` и `WebSite`; на главной — `ProfilePage`, `ProfessionalService` и списки; на услугах — `Service`, `FAQPage` и `BreadcrumbList`; на кейсах — `CreativeWork` / `SoftwareApplication` и `BreadcrumbList`
+- JSON-LD: на всех страницах `Person` и `WebSite`; на главной — `WebPage` и `ProfessionalService` («Михаил Чугаев — разработка», `logo` — `android-chrome-512x512.png`) и списки; на услугах — `Service` (`provider` на `#business` и `#person`), `FAQPage` и `BreadcrumbList` (у пункта есть и `item`, и `url`); на кейсах — `CreativeWork` / `SoftwareApplication` и `BreadcrumbList`. У файлов (`og.jpg`, логотип) в абсолютном URL нет завершающего слэша, у страниц есть. Текст FAQ в разметке совпадает с видимым.
 - `out/404.html` — страница «не найдено» с `noindex`. Код ответа 404 задаёт веб-сервер, не сборка Next.js
 - `llms.txt` — фактическое описание сайта, URL услуг и кейсов для AI-поиска, не сигнал ранжирования
 

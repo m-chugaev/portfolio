@@ -19,7 +19,6 @@ import { AUDIT_SERVICE_ID } from "@/data/audit";
 import { profile } from "@/data/profile";
 import { QUIZ_SERVICE_ID } from "@/data/quiz";
 import {
-  answerParts,
   blockMetrics,
   calculatorDefaults,
   conversionCases,
@@ -434,17 +433,7 @@ export function ConversionLanding() {
               {service.faq.map((item) => (
                 <details key={item.question} data-hot="card">
                   <summary data-ev="faq">{item.question}</summary>
-                  <p>
-                    {answerParts(item.answer).map((part) =>
-                      part.placeholder ? (
-                        <span key={part.text} className="cv-ph">
-                          {part.text}
-                        </span>
-                      ) : (
-                        part.text
-                      ),
-                    )}
-                  </p>
+                  <p>{item.answer}</p>
                 </details>
               ))}
             </div>

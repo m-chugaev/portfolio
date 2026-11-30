@@ -46,13 +46,28 @@ export function businessId(): string {
   return `${absoluteUrl("/")}#business`;
 }
 
+export function serviceEntityId(id: string): string {
+  return `${absoluteUrl(servicePath(id))}#service`;
+}
+
+const filePathPattern = /\/[^/]+\.[A-Za-z0-9]+$/;
+
 export function canonicalPath(path = "/"): string {
   if (path === "/" || path === "") {
     return "/";
   }
 
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  return normalized.endsWith("/") ? normalized : `${normalized}/`;
+  const withLeadingSlash = path.startsWith("/") ? path : `/${path}`;
+  const stripped =
+    withLeadingSlash.length > 1
+      ? withLeadingSlash.replace(/\/+$/, "")
+      : withLeadingSlash;
+
+  if (filePathPattern.test(stripped)) {
+    return stripped;
+  }
+
+  return `${stripped}/`;
 }
 
 export function absoluteUrl(path = "/"): string {
@@ -60,12 +75,53 @@ export function absoluteUrl(path = "/"): string {
 }
 
 const ogImage = {
-  url: site.og.path,
+  url: absoluteUrl(site.og.path),
   width: site.og.width,
   height: site.og.height,
   alt: seo.ogAlt,
   type: site.og.type,
 };
+
+function logoNode() {
+  const url = absoluteUrl(site.logo.path);
+
+  return {
+    "@type": "ImageObject",
+    "@id": `${absoluteUrl("/")}#logo`,
+    url,
+    contentUrl: url,
+    width: site.logo.width,
+    height: site.logo.height,
+    encodingFormat: site.logo.type,
+    caption: site.businessName,
+  };
+}
+
+function offerFor(service: Service) {
+  return {
+    "@type": "Offer",
+    url: absoluteUrl(servicePath(service.id)),
+    itemOffered: { "@id": serviceEntityId(service.id) },
+  };
+}
+
+function faqPageNode(
+  id: string,
+  items: readonly { question: string; answer: string }[],
+) {
+  return {
+    "@type": "FAQPage",
+    "@id": id,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
 
 export function buildPageMetadata({
   title,
@@ -105,7 +161,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [site.og.path],
+      images: [absoluteUrl(site.og.path)],
     },
   };
 }
@@ -128,14 +184,7 @@ function personNode() {
     image: absoluteUrl(site.og.path),
     sameAs: [profile.contacts.telegram.href, profile.contacts.habr.href],
     knowsAbout,
-    makesOffer: services.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.h1,
-        url: absoluteUrl(servicePath(service.id)),
-      },
-    })),
+    makesOffer: services.map((service) => offerFor(service)),
     workExample: projects.map((project) => ({
       "@type":
         project.jsonLdType === "SoftwareApplication"
@@ -172,11 +221,7 @@ function serviceOffer(service: Service) {
   const offer: Record<string, unknown> = {
     "@type": "Offer",
     url: absoluteUrl(servicePath(service.id)),
-    itemOffered: {
-      "@type": "Service",
-      name: service.h1,
-      url: absoluteUrl(servicePath(service.id)),
-    },
+    itemOffered: { "@id": serviceEntityId(service.id) },
   };
 
   if (service.offerMinPrice && service.offerDescription) {
@@ -201,33 +246,30 @@ export function getHomePageGraph() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfilePage",
+        "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: seo.title,
         description: seo.description,
         inLanguage: "ru",
         isPartOf: { "@id": websiteId() },
-        about: { "@id": personId() },
+        about: { "@id": businessId() },
         mainEntity: { "@id": businessId() },
       },
       {
         "@type": "ProfessionalService",
         "@id": businessId(),
-        name: seo.title,
+        name: site.businessName,
+        alternateName: "web-dev.su",
         url: pageUrl,
         image: absoluteUrl(site.og.path),
+        logo: logoNode(),
         description: seo.description,
         email: profile.contacts.email.label,
         inLanguage: "ru",
         areaServed: {
           "@type": "Country",
           name: "Россия",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Москва",
-          addressCountry: "RU",
         },
         founder: { "@id": personId() },
         sameAs: [profile.contacts.telegram.href, profile.contacts.habr.href],
@@ -338,18 +380,7 @@ export function getServicesIndexGraph() {
           url: absoluteUrl(servicePath(service.id)),
         })),
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        mainEntity: servicesIndex.faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
+      faqPageNode(`${pageUrl}#faq`, servicesIndex.faq),
       breadcrumbNode(pageUrl, [
         { name: "Главная", path: "/" },
         { name: "Услуги", path: SERVICES_INDEX_PATH },
@@ -361,7 +392,7 @@ export function getServicesIndexGraph() {
 export function getServicePageGraph(service: Service) {
   const path = servicePath(service.id);
   const pageUrl = absoluteUrl(path);
-  const serviceId = `${pageUrl}#service`;
+  const serviceId = serviceEntityId(service.id);
 
   return {
     "@context": "https://schema.org",
@@ -385,7 +416,7 @@ export function getServicePageGraph(service: Service) {
         description: service.seoDescription,
         url: pageUrl,
         serviceType: service.serviceType,
-        provider: { "@id": personId() },
+        provider: [{ "@id": businessId() }, { "@id": personId() }],
         areaServed: {
           "@type": "Country",
           name: "Россия",
@@ -406,18 +437,7 @@ export function getServicePageGraph(service: Service) {
             }
           : {}),
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        mainEntity: service.faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
+      faqPageNode(`${pageUrl}#faq`, service.faq),
       breadcrumbNode(pageUrl, [
         { name: "Главная", path: "/" },
         { name: "Услуги", path: SERVICES_INDEX_PATH },
@@ -491,11 +511,16 @@ function breadcrumbNode(
   return {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}#breadcrumb`,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
+    itemListElement: items.map((item, index) => {
+      const href = absoluteUrl(item.path);
+
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: href,
+        url: href,
+      };
+    }),
   };
 }

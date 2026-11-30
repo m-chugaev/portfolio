@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { YandexMetrika } from "@/components/YandexMetrika";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
-import { getSiteGraph, seo } from "@/lib/seo";
+import { absoluteUrl, getSiteGraph, seo } from "@/lib/seo";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     description: seo.description,
     images: [
       {
-        url: site.og.path,
+        url: absoluteUrl(site.og.path),
         width: site.og.width,
         height: site.og.height,
         alt: seo.ogAlt,
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
-    images: [site.og.path],
+    images: [absoluteUrl(site.og.path)],
   },
   robots: {
     index: true,

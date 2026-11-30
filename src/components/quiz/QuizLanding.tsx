@@ -3,7 +3,13 @@ import { Dela_Gothic_One, Nunito } from "next/font/google";
 import { QuizLoader } from "@/components/quiz/QuizLoader";
 import { profile } from "@/data/profile";
 import { AUDIT_SERVICE_ID } from "@/data/audit";
-import { quizCases, quizFaq, quizModel, quizNiches } from "@/data/quiz";
+import {
+  quizCases,
+  quizConversionFormula,
+  quizFaq,
+  quizModel,
+  quizNiches,
+} from "@/data/quiz";
 import { CONVERSION_SERVICE_ID, servicePath } from "@/data/services";
 import "./quiz.css";
 
@@ -27,8 +33,6 @@ const body = Nunito({
 
 const blank = { target: "_blank", rel: "noopener noreferrer" } as const;
 const demo = quizModel({ questions: 4 });
-const formula = "Конверсия квиза = контакты / начавшие квиз × 100%.";
-
 const deck = [
   {
     id: "biz",
@@ -135,16 +139,12 @@ function ChartBars({ compact = false }: { compact?: boolean }) {
 }
 
 function Answer({ text }: { text: string }) {
-  if (!text.startsWith(formula)) {
+  if (!text.startsWith(quizConversionFormula)) {
     return <p>{text}</p>;
   }
 
   return (
-    <p>
-      <span className="qz-formula">конверсия квиза = контакты / начавшие квиз × 100%</span>
-      <br />
-      {text.slice(formula.length).trim()}
-    </p>
+    <p><span className="qz-formula">{quizConversionFormula}</span>{text.slice(quizConversionFormula.length)}</p>
   );
 }
 

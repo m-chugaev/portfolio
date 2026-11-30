@@ -1,6 +1,7 @@
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://web-dev.su",
   name: "Михаил Чугаев",
+  businessName: "Михаил Чугаев — разработка",
   locale: "ru_RU",
   updated: "2026-11-30",
   og: {
@@ -8,6 +9,12 @@ export const site = {
     width: 1200,
     height: 629,
     type: "image/jpeg",
+  },
+  logo: {
+    path: "/android-chrome-512x512.png",
+    width: 512,
+    height: 512,
+    type: "image/png",
   },
 } as const;
 

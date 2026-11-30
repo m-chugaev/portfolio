@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Onest, Tektur } from "next/font/google";
 import { AuditLoader } from "@/components/audit/AuditLoader";
 import {
   auditCases,
+  auditConversionFormula,
   auditDeliverables,
   auditFaq,
   auditFunnelRows,
@@ -47,8 +48,6 @@ const mono = IBM_Plex_Mono({
 
 const blank = { target: "_blank", rel: "noopener noreferrer" } as const;
 const funnel = auditFunnelRows(new Set());
-const formula = "Конверсия = число целевых действий / число визитов × 100%.";
-
 const pins = [
   { id: "1", text: "Оффер не говорит, что вы продаёте", left: "44%", top: "15%" },
   { id: "2", text: "Две кнопки с равным весом", left: "46%", top: "34%", warn: true },
@@ -103,16 +102,12 @@ function Wireframe({ xray = false }: { xray?: boolean }) {
 }
 
 function Answer({ text }: { text: string }) {
-  if (!text.startsWith(formula)) {
+  if (!text.startsWith(auditConversionFormula)) {
     return <p>{text}</p>;
   }
 
   return (
-    <p>
-      <span className="au-formula">конверсия = целевые действия / визиты × 100%</span>
-      <br />
-      {text.slice(formula.length).trim()}
-    </p>
+    <p><span className="au-formula">{auditConversionFormula}</span>{text.slice(auditConversionFormula.length)}</p>
   );
 }
 

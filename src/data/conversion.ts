@@ -223,9 +223,3 @@ export const processSteps = [
   },
 ] as const;
 
-export function answerParts(answer: string): Array<{ text: string; placeholder: boolean }> {
-  return answer.split(/(\[[^\]]+\])/g).filter(Boolean).map((text) => ({
-    text,
-    placeholder: text.startsWith("[") && text.endsWith("]"),
-  }));
-}
