@@ -21,12 +21,14 @@ export function Footer() {
           >
             <Link
               href={SERVICES_INDEX_PATH}
+              prefetch={false}
               className="rounded-sm transition-colors hover:text-foreground"
             >
               Услуги
             </Link>
             <Link
               href={PROJECTS_INDEX_PATH}
+              prefetch={false}
               className="rounded-sm transition-colors hover:text-foreground"
             >
               Проекты

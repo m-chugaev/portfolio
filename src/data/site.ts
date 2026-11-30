@@ -2,6 +2,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://web-dev.su",
   name: "Михаил Чугаев",
   locale: "ru_RU",
+  updated: "2026-11-30",
   og: {
     path: "/og.jpg",
     width: 1200,

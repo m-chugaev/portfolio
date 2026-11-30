@@ -1,0 +1,36 @@
+web-dev.su {
+	root * /var/www/web-dev.su
+	encode zstd gzip
+
+	@robots path /robots.txt
+	header @robots Content-Type "text/plain; charset=utf-8" defer
+
+	@sitemap path /sitemap.xml
+	header @sitemap Content-Type "application/xml; charset=utf-8" defer
+
+	@llms path /llms.txt
+	header @llms Content-Type "text/plain; charset=utf-8" defer
+
+	@fileWithSlash path_regexp fileSlash ^(/.*\.[A-Za-z0-9]+)/$
+	redir @fileWithSlash {re.fileSlash.1} 308
+
+	@addSlash {
+		not path *.txt *.xml *.ico *.png *.jpg *.jpeg *.webp *.avif *.svg *.js *.css *.map *.woff *.woff2 *.webmanifest *.html *.json
+		not path */
+		file {path}/index.html
+	}
+	redir @addSlash {path}/ 308
+
+	handle {
+		try_files {path} {path}/index.html
+		file_server
+	}
+
+	handle_errors {
+		@notfound expression {http.error.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}

@@ -41,7 +41,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
             <div className="flex flex-col gap-1.5">
               <h3 className="font-display text-xl leading-none font-semibold tracking-tight sm:text-2xl md:text-3xl">
-                <Link href={caseHref}>{project.title}</Link>
+                <Link href={caseHref} prefetch={false}>
+                  {project.title}
+                </Link>
               </h3>
               <p className="text-sm leading-snug md:text-base">
                 {project.product}
@@ -62,7 +64,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </CardContent>
           <CardFooter className="flex flex-col items-stretch gap-2 px-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5 md:px-6">
             <Button className="w-full sm:w-auto" asChild>
-              <Link href={caseHref}>Читать кейс</Link>
+              <Link href={caseHref} prefetch={false}>
+                Читать кейс
+              </Link>
             </Button>
             {href ? (
               <div className="flex w-full items-stretch sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">

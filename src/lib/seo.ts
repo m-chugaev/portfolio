@@ -16,32 +16,34 @@ import {
 import { site, siteOrigin } from "@/data/site";
 
 export const seo = {
-  title: `${profile.name} — сайты и приложения под ключ`,
-  description: `${profile.headline} ${profile.headlineAccent}. ${profile.slogan}`,
+  title: "Telegram-боты, интеграции и сайты на заказ — Михаил Чугаев",
+  description:
+    "Telegram-бот от 10 000 ₽ за 3–5 дней, мини-сайт от 10 000 ₽ за страницу, кабинет от 10 000 ₽ за экран. Интеграции оцениваю после разбора задачи.",
   keywords: [
+    "разработка telegram бота",
+    "telegram бот на заказ",
+    "интеграция Битрикс",
+    "интеграция amoCRM",
+    "мини-сайт на заказ",
+    "веб-приложение на заказ",
     "Михаил Чугаев",
-    "fullstack разработчик",
-    "сайты под ключ",
-    "веб-приложения",
-    "Laravel",
-    "PHP",
-    "React",
-    "PostgreSQL",
-    "тимлид",
-    "портфолио",
   ],
-  ogAlt: `${profile.name} — ${profile.headlineAccent}`,
+  ogAlt: `${profile.name} — Telegram-боты, интеграции и сайты на заказ`,
   projectsIndexTitle: `Проекты — кейсы и опыт · ${profile.name}`,
   projectsIndexDescription:
     "Кейсы Михаила Чугаева: HRM SaaS, работа в команде Studyworld над Studybay, сайт МГУ им. Петра Великого и iOS-приложение Life Tracker — роли, стек и ссылки.",
 } as const;
 
 export function personId(): string {
-  return `${absoluteUrl("/")}/#person`;
+  return `${absoluteUrl("/")}#person`;
 }
 
 export function websiteId(): string {
-  return `${absoluteUrl("/")}/#website`;
+  return `${absoluteUrl("/")}#website`;
+}
+
+export function businessId(): string {
+  return `${absoluteUrl("/")}#business`;
 }
 
 export function canonicalPath(path = "/"): string {
@@ -54,14 +56,7 @@ export function canonicalPath(path = "/"): string {
 }
 
 export function absoluteUrl(path = "/"): string {
-  const origin = siteOrigin();
-  const normalized = canonicalPath(path);
-
-  if (normalized === "/") {
-    return origin;
-  }
-
-  return `${origin}${normalized}`;
+  return `${siteOrigin()}${canonicalPath(path)}`;
 }
 
 const ogImage = {
@@ -93,6 +88,9 @@ export function buildPageMetadata({
     keywords: keywords ?? [...seo.keywords],
     alternates: {
       canonical: pathWithSlash,
+      languages: {
+        ru: pathWithSlash,
+      },
     },
     openGraph: {
       type: ogType,
@@ -170,6 +168,32 @@ export function getSiteGraph() {
   };
 }
 
+function serviceOffer(service: Service) {
+  const offer: Record<string, unknown> = {
+    "@type": "Offer",
+    url: absoluteUrl(servicePath(service.id)),
+    itemOffered: {
+      "@type": "Service",
+      name: service.h1,
+      url: absoluteUrl(servicePath(service.id)),
+    },
+  };
+
+  if (service.offerMinPrice && service.offerDescription) {
+    offer.priceCurrency = "RUB";
+    offer.description = service.offerDescription;
+    offer.priceSpecification = {
+      "@type": "PriceSpecification",
+      priceCurrency: "RUB",
+      minPrice: service.offerMinPrice,
+    };
+    return offer;
+  }
+
+  offer.description = service.terms.price;
+  return offer;
+}
+
 export function getHomePageGraph() {
   const pageUrl = absoluteUrl("/");
 
@@ -178,14 +202,40 @@ export function getHomePageGraph() {
     "@graph": [
       {
         "@type": "ProfilePage",
-        "@id": `${pageUrl}/#webpage`,
+        "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: seo.title,
         description: seo.description,
         inLanguage: "ru",
         isPartOf: { "@id": websiteId() },
         about: { "@id": personId() },
-        mainEntity: { "@id": personId() },
+        mainEntity: { "@id": businessId() },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": businessId(),
+        name: seo.title,
+        url: pageUrl,
+        image: absoluteUrl(site.og.path),
+        description: seo.description,
+        email: profile.contacts.email.label,
+        inLanguage: "ru",
+        areaServed: {
+          "@type": "Country",
+          name: "Россия",
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Москва",
+          addressCountry: "RU",
+        },
+        founder: { "@id": personId() },
+        sameAs: [profile.contacts.telegram.href, profile.contacts.habr.href],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Услуги",
+          itemListElement: services.map(serviceOffer),
+        },
       },
       {
         "@type": "ItemList",

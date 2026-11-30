@@ -1,9 +1,10 @@
+import { MessagesSquareIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { PROJECTS_INDEX_PATH } from "@/data/projects";
 import { SERVICES_INDEX_PATH } from "@/data/services";
 import { Button } from "@/components/ui/button";
-import { IMAGE_FALLBACK_ICON, SafeImage } from "@/components/SafeImage";
 
 const links = [
   { href: SERVICES_INDEX_PATH, label: "Услуги" },
@@ -17,16 +18,17 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-20 border-b border-white/10 bg-background/10 backdrop-blur-xl supports-[backdrop-filter]:bg-background/5">
       <div className="mx-auto flex min-h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 md:min-h-16 md:gap-8">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <SafeImage
+        <Link
+          href="/"
+          prefetch={false}
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3"
+        >
+          <Image
             src="/logo.png"
             alt=""
             width={40}
             height={40}
             className="size-8 shrink-0 rounded-md object-contain md:size-9"
-            fallbackSrc={IMAGE_FALLBACK_ICON}
-            unoptimized
-            priority
           />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate text-lg font-semibold tracking-tight md:text-base lg:text-lg">
@@ -46,11 +48,20 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={false}
               className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-foreground/90 transition-colors hover:bg-white/10 hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
+          <Button size="icon" className="size-10" asChild>
+            <a
+              href={profile.contacts.telegram.href}
+              aria-label="Написать в Telegram"
+            >
+              <MessagesSquareIcon />
+            </a>
+          </Button>
         </nav>
 
         <nav
@@ -61,6 +72,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={false}
               className="rounded-full px-4 py-1.5 text-sm font-medium text-foreground/90 transition-colors hover:bg-white/10 hover:text-foreground lg:px-5 lg:text-base"
             >
               {link.label}
