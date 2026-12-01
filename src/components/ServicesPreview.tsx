@@ -25,12 +25,14 @@ export function ServicesPreview() {
               Чем могу помочь
             </h2>
             <p className="text-sm text-muted-foreground sm:text-base">
-              Нижние цены «от» — на страницах услуг, где они согласованы. Итог
-              и календарь — после разбора задачи.
+              Цены «от» — нижняя граница базового состава. Итог и календарь —
+              после разбора задачи. У каждой услуги своя страница.
             </p>
           </div>
           <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>
-            <Link href={SERVICES_INDEX_PATH}>Все услуги</Link>
+            <Link href={SERVICES_INDEX_PATH} prefetch={false}>
+              Все услуги
+            </Link>
           </Button>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -39,6 +41,7 @@ export function ServicesPreview() {
               <Reveal delayMs={index * 60}>
                 <Link
                   href={servicePath(service.id)}
+                  prefetch={false}
                   className="flex h-full gap-4 rounded-2xl border border-border/60 bg-card/40 p-4 transition-colors hover:border-primary/40 sm:p-5"
                 >
                   <span
@@ -63,6 +66,9 @@ export function ServicesPreview() {
                     </span>
                     <span className="text-sm leading-relaxed text-muted-foreground">
                       {service.cardPitch}
+                    </span>
+                    <span className="text-sm font-medium text-foreground">
+                      {service.priceLabel}
                     </span>
                   </span>
                 </Link>

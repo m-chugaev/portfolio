@@ -3,6 +3,9 @@ import type { ServiceFaq } from "./services";
 
 export const AUDIT_SERVICE_ID = "audit-konversii";
 
+export const auditConversionFormula =
+  "Конверсия = число целевых действий / число визитов × 100%.";
+
 export const auditFaq: ServiceFaq[] = [
   {
     question: "Что такое анализ конверсии сайта?",
@@ -32,7 +35,7 @@ export const auditFaq: ServiceFaq[] = [
   {
     question: "Как посчитать конверсию сайта?",
     answer:
-      "Конверсия = число целевых действий / число визитов × 100%. Например, 30 заявок на 1 500 визитов — это 2%. Важно считать по одной цели и одному периоду, а заявки сверять с CRM.",
+      `${auditConversionFormula} Например, 30 заявок на 1 500 визитов — это 2%. Важно считать по одной цели и одному периоду, а заявки сверять с CRM.`,
   },
   {
     question: "Какая конверсия сайта считается нормальной?",

@@ -56,6 +56,7 @@ export function Contact() {
               направлений — на странице{" "}
               <Link
                 href={SERVICES_INDEX_PATH}
+                prefetch={false}
                 className="font-medium text-primary hover:underline"
               >
                 услуг

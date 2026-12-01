@@ -1,24 +1,28 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/cyrillic-400.css";
-import "@fontsource/ibm-plex-sans/cyrillic-500.css";
-import "@fontsource/ibm-plex-sans/cyrillic-600.css";
+import { IBM_Plex_Sans } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { YandexMetrika } from "@/components/YandexMetrika";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
-import { getSiteGraph, seo } from "@/lib/seo";
+import { absoluteUrl, getSiteGraph, seo } from "@/lib/seo";
 import "./globals.css";
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "600"],
+  display: "optional",
+  adjustFontFallback: true,
+  variable: "--font-ibm",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: seo.title,
   description: seo.description,
   applicationName: profile.name,
-  authors: [{ name: profile.name, url: site.url }],
+  authors: [{ name: profile.name, url: `${site.url.replace(/\/$/, "")}/` }],
   creator: profile.name,
   keywords: [...seo.keywords],
   manifest: "/site.webmanifest",
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
     description: seo.description,
     images: [
       {
-        url: site.og.path,
+        url: absoluteUrl(site.og.path),
         width: site.og.width,
         height: site.og.height,
         alt: seo.ogAlt,
@@ -55,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
-    images: [site.og.path],
+    images: [absoluteUrl(site.og.path)],
   },
   robots: {
     index: true,
@@ -76,7 +80,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ru" className="dark">
+    <html lang="ru" className={`dark ${ibmPlexSans.variable}`}>
       <body className="overflow-x-clip">
         <JsonLd data={getSiteGraph()} />
         {children}

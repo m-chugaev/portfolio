@@ -19,7 +19,6 @@ import { AUDIT_SERVICE_ID } from "@/data/audit";
 import { profile } from "@/data/profile";
 import { QUIZ_SERVICE_ID } from "@/data/quiz";
 import {
-  answerParts,
   blockMetrics,
   calculatorDefaults,
   conversionCases,
@@ -152,7 +151,7 @@ export function ConversionLanding() {
                 Повышение <em>конверсии</em> сайта и&nbsp;лендинга
               </h1>
               <p className="cv-lead">
-                Разбираю, где посетитель уходит, и убираю это место: понятный первый экран, запись в пару касаний, заявки сразу в Telegram или CRM. Этот сайт показывает механику: каждое ваше действие здесь отражается в карточке «Ваш путь по воронке».
+                Разбираю, где посетитель уходит, и убираю это место: понятный первый экран, запись в пару касаний, заявки сразу в Telegram или CRM. Это услуги по повышению конверсии и консультация по повышению конверсии, без обещания роста в процентах. Этот сайт показывает механику: каждое ваше действие здесь отражается в карточке «Ваш путь по воронке».
               </p>
               <div className="cv-hero-row">
                 <a className="cv-btn cv-btn-hot" href="#calc" data-hot="cta" data-ev="cta-hero">
@@ -434,17 +433,7 @@ export function ConversionLanding() {
               {service.faq.map((item) => (
                 <details key={item.question} data-hot="card">
                   <summary data-ev="faq">{item.question}</summary>
-                  <p>
-                    {answerParts(item.answer).map((part) =>
-                      part.placeholder ? (
-                        <span key={part.text} className="cv-ph">
-                          {part.text}
-                        </span>
-                      ) : (
-                        part.text
-                      ),
-                    )}
-                  </p>
+                  <p>{item.answer}</p>
                 </details>
               ))}
             </div>

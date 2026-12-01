@@ -17,7 +17,9 @@ export function ProjectGrid() {
             Над чем я работал
           </h2>
           <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>
-            <Link href={PROJECTS_INDEX_PATH}>Все кейсы</Link>
+            <Link href={PROJECTS_INDEX_PATH} prefetch={false}>
+              Все кейсы
+            </Link>
           </Button>
         </div>
         <div className="flex flex-col gap-5 sm:gap-6 md:gap-8">

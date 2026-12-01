@@ -27,8 +27,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
-  --font-display: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-sans: var(--font-ibm), "Segoe UI", sans-serif;
+  --font-display: var(--font-ibm), "Segoe UI", sans-serif;
+  --font-weight-medium: 600;
 }
 
 :root {
@@ -51,6 +52,8 @@
   --border: oklch(0.5 0.02 265);
   --input: oklch(0.5 0.02 265);
   --ring: oklch(0.72 0.16 255);
+  --primary-action: #1d4ed8;
+  --primary-action-hover: #1e40af;
 }
 
 @layer base {

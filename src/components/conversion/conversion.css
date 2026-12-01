@@ -1012,16 +1012,6 @@ body:has(.cv) {
   color: var(--ink-2);
 }
 
-.cv-ph {
-  border: 1px dashed #9a6400;
-  border-radius: 4px;
-  background: #ffb22433;
-  padding: 0 4px;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.85em;
-}
-
 .cv-cta {
   position: relative;
   display: grid;
